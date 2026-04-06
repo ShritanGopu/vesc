@@ -23,34 +23,8 @@
 // WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY
 // WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#include <nodelet/nodelet.h>
-#include <pluginlib/class_list_macros.h>
-#include <ros/ros.h>
-
-#include <memory>
-
 #include "vesc_driver/vesc_driver.h"
 
-namespace vesc_driver
-{
+#include "rclcpp_components/register_node_macro.hpp"  // NOLINT
 
-class VescDriverNodelet: public nodelet::Nodelet
-{
-public:
-  VescDriverNodelet() {}
-
-private:
-  virtual void onInit(void);
-
-  std::shared_ptr<VescDriver> vesc_driver_;
-};  // class VescDriverNodelet
-
-void VescDriverNodelet::onInit()
-{
-  NODELET_DEBUG("Initializing VESC driver nodelet");
-  vesc_driver_.reset(new VescDriver(getNodeHandle(), getPrivateNodeHandle()));
-}
-
-}  // namespace vesc_driver
-
-PLUGINLIB_EXPORT_CLASS(vesc_driver::VescDriverNodelet, nodelet::Nodelet);
+RCLCPP_COMPONENTS_REGISTER_NODE(vesc_driver::VescDriver)

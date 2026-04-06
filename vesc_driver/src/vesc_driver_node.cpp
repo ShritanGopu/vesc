@@ -23,19 +23,16 @@
 // WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY
 // WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#include <ros/ros.h>
+#include <memory>
+
+#include <rclcpp/rclcpp.hpp>
 
 #include "vesc_driver/vesc_driver.h"
 
-int main(int argc, char** argv)
+int main(int argc, char ** argv)
 {
-  ros::init(argc, argv, "vesc_driver_node");
-  ros::NodeHandle nh;
-  ros::NodeHandle private_nh("~");
-
-  vesc_driver::VescDriver vesc_driver(nh, private_nh);
-
-  ros::spin();
-
+  rclcpp::init(argc, argv);
+  rclcpp::spin(std::make_shared<vesc_driver::VescDriver>(rclcpp::NodeOptions()));
+  rclcpp::shutdown();
   return 0;
 }
